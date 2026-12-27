@@ -2,7 +2,21 @@
 
 What changes for you in each LeanDocs version. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions use [Semantic Versioning](https://semver.org/). Entries are written for users. Rules for contributors are in [`CONTRIBUTING.md`](CONTRIBUTING.md#changelog).
 
-## [0.2.1] — Unreleased
+## [0.2.2] — Unreleased
+
+### New features
+
+- Nothing yet.
+
+### Improvements
+
+- Updated the Docker image and components that handle web requests, imported HTML and diagrams with security fixes.
+
+### Bug fixes
+
+- Voice control can target the account menu and the visual editor's heading buttons using their visible labels.
+
+## [0.2.1] — 2026-10-16
 
 ### New features
 

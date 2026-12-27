@@ -23,7 +23,7 @@ Create a `.env` file next to `compose.yaml`:
 
 ```dotenv
 # The version to run (see the releases page)
-LEANDOCS_TAG=0.2.0
+LEANDOCS_TAG=0.2.1
 # Your user and group (`id -u`, `id -g`), so you own the files in ./data
 LEANDOCS_UID=1000
 LEANDOCS_GID=1000
@@ -43,7 +43,7 @@ Published image tags:
 
 | Tag                     | What it is                                                     |
 | ----------------------- | -------------------------------------------------------------- |
-| `0.2.0` (any `X.Y.Z`)   | A stable release. Pin this in `.env`.                          |
+| `0.2.1` (any `X.Y.Z`)   | A stable release. Pin this in `.env`.                          |
 | `latest`                | The newest stable release.                                     |
 | `dev1.1.0` (`devX.Y.Z`) | A development preview of the next version. Not for production. |
 | `dev_latest`            | The newest development preview.                                |

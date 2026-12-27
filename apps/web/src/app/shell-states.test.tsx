@@ -102,7 +102,7 @@ describe('sign-out failure', () => {
         : undefined,
     );
     const { user } = renderApp('/');
-    await user.click(await screen.findByRole('button', { name: /^User menu/ }));
+    await user.click(await screen.findByRole('button', { name: / user menu$/ }));
     await user.click(screen.getByRole('menuitem', { name: 'Sign out' }));
     expect(await screen.findByText(/Could not sign out: Server unavailable/)).toBeInTheDocument();
     expect(within(screen.getByRole('banner')).queryByRole('alert')).toBeNull();

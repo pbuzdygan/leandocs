@@ -38,7 +38,7 @@ test('visual editing, toolbar and mode switching preserve Markdown and front mat
   await editor.locator('p').last().click();
   await page
     .getByRole('toolbar', { name: 'Formatting', exact: true })
-    .getByRole('button', { name: 'Heading 2', exact: true })
+    .getByRole('button', { name: 'H2 Heading 2', exact: true })
     .click();
   await expect(editor.locator('h2')).toContainText('Edited visually.');
   await page.getByRole('button', { name: 'Save', exact: true }).click();

@@ -6,7 +6,7 @@
 - **pnpm** through corepack. The version is pinned in `package.json` → `packageManager`. Node.js 25 and later no longer include corepack, so install the pinned release once per Node.js installation:
 
 ```bash
-npm install --global corepack@0.36.0
+npm install --global corepack@0.37.0
 corepack enable          # needs write access to Node's bin dir; otherwise:
 # corepack enable --install-directory ~/.local/bin   (and make sure it is on PATH)
 pnpm install
@@ -236,7 +236,7 @@ The setup token changes on server restart; enter the newest one from the log. Te
   pnpm build
   docker run --rm --memory 2g --memory-swap 2g --cpus 2 \
     --network host --user "$(id -u):$(id -g)" -e HOME=/tmp \
-    -v "$PWD:$PWD" -w "$PWD" mcr.microsoft.com/playwright:v1.63.0-noble \
+    -v "$PWD:$PWD" -w "$PWD" mcr.microsoft.com/playwright:v1.66.1-noble \
     node_modules/.bin/playwright test --project visual --update-snapshots
   ```
 
@@ -254,7 +254,7 @@ The setup token changes on server restart; enter the newest one from the log. Te
   pnpm build
   docker run --rm --memory 2g --memory-swap 2g --cpus 2 \
     --network host --user "$(id -u):$(id -g)" -e HOME=/tmp \
-    -v "$PWD:$PWD" -w "$PWD" mcr.microsoft.com/playwright:v1.63.0-noble \
+    -v "$PWD:$PWD" -w "$PWD" mcr.microsoft.com/playwright:v1.66.1-noble \
     node_modules/.bin/playwright test
   ```
 
