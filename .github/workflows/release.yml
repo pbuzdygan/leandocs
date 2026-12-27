@@ -29,13 +29,13 @@ jobs:
         with:
           # The workflow never pushes; do not leave the token in .git/config.
           persist-credentials: false
-      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
       # Node.js 25+ no longer bundles corepack; install the pinned release, which then provides
       # the pnpm version from package.json › packageManager.
       - name: Enable corepack (pnpm)
-        run: npm install --global corepack@0.36.0 && corepack enable
+        run: npm install --global corepack@0.37.0 && corepack enable
         env:
           COREPACK_ENABLE_DOWNLOAD_PROMPT: '0'
       - run: pnpm install --frozen-lockfile
@@ -60,7 +60,7 @@ jobs:
           persist-credentials: false
           # All branches, so the release commit can be checked against main/dev.
           fetch-depth: 0
-      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
 
@@ -72,7 +72,7 @@ jobs:
 
       - uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4
       - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4
-      - uses: docker/login-action@dbcb813823bdd20940b903addbd779551569679f # v4
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
@@ -82,8 +82,12 @@ jobs:
         env:
           VERSION: ${{ steps.release.outputs.version }}
         run: |
-          if docker buildx imagetools inspect "$IMAGE:$VERSION" > /dev/null 2>&1; then
+          if inspection=$(docker buildx imagetools inspect "$IMAGE:$VERSION" 2>&1); then
             echo "::error::$IMAGE:$VERSION already exists. Publish a new version instead."
+            exit 1
+          fi
+          if [ "$inspection" != "ERROR: $IMAGE:$VERSION: not found" ]; then
+            echo "::error::Could not confirm that $IMAGE:$VERSION is available for publication."
             exit 1
           fi
 
@@ -103,8 +107,8 @@ jobs:
         env:
           VERSION: ${{ steps.release.outputs.version }}
         run: |
-          docker run -d --name leandocs-release -p 8080:8080 leandocs:release
-          for attempt in $(seq 1 30); do
+          docker run -d --name leandocs-release -p 127.0.0.1:8080:8080 leandocs:release
+          for _ in $(seq 1 30); do
             if health="$(curl -fsS http://127.0.0.1:8080/api/v1/health)"; then
               docker stop leandocs-release
               echo "$health"
@@ -120,17 +124,12 @@ jobs:
           docker logs leandocs-release
           exit 1
 
-      # P15-04: the previous release of this channel, used with real data, must upgrade cleanly
-      # to this image (and refuse to downgrade). The first release of a channel has nothing to
-      # upgrade from.
+      # Both release channels have a previous image. A failed pull must stop publication.
       - name: Upgrade from the previous release
         env:
           PREVIOUS: ${{ steps.release.outputs.previous }}
         run: |
-          if ! docker pull "$PREVIOUS"; then
-            echo "::notice::$PREVIOUS does not exist yet; upgrade check skipped."
-            exit 0
-          fi
+          docker pull "$PREVIOUS"
           node scripts/upgrade-check.mjs --from "$PREVIOUS" --to leandocs:release
 
       # P15-05: the documented backup and restore, and critical tests A and D, on this image.

@@ -55,4 +55,5 @@ pnpm test:upgrade --from ghcr.io/pbuzdygan/leandocs:dev_latest --to leandocs:loc
 ```
 
 The release workflow runs it from the channel's current image (`dev_latest` or `latest`) to the
-image it is about to publish, and skips it for the first release of a channel.
+image it is about to publish. Both channels already have a published image, so a failed pull
+of the previous image stops publication.

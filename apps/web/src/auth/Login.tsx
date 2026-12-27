@@ -244,8 +244,8 @@ export function UserMenu() {
           size="small"
           variant="ghost"
           className="user-menu"
-          // The visible name is part of the label (WCAG 2.5.3) so voice control can target it.
-          aria-label={`User menu (${session.data.user.username})`}
+          // Start with the visible username so voice control can target the menu.
+          aria-label={`${session.data.user.username} user menu`}
           disabled={saving}
         >
           <span className="user-menu__name">{session.data.user.username}</span>

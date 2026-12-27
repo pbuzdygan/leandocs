@@ -816,7 +816,7 @@ function ToolButton({
       <Tooltip.Trigger asChild>
         <Toolbar.Button
           type="button"
-          aria-label={item.label}
+          aria-label={item.text ? `${item.text} ${item.label}` : item.label}
           aria-pressed={pressed}
           disabled={disabled}
           onMouseDown={(event) => event.preventDefault()}
